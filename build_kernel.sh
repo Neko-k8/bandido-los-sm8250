@@ -85,7 +85,7 @@ if [[ $1 != "flash" ]]; then
 		CLANG_TRIPLE=$CLANG_TRIPLE oldconfig
 
 	make -j$CPU -C $(pwd) O=$(pwd)/out ARCH=arm64 CROSS_COMPILE=$BUILD_CROSS_COMPILE \
-		CLANG_TRIPLE=$CLANG_TRIPLE Image.gz-dtb 2>&1 | tee compile-bandido.log
+		CLANG_TRIPLE=$CLANG_TRIPLE HOSTCFLAGS="-DOPENSSL_ENGINE_STUBS" Image.gz-dtb 2>&1 | tee compile-bandido.log
 fi
 
 
